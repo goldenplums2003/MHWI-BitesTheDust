@@ -1,7 +1,8 @@
 ﻿# 撤回独立版：挪走 BitesTheDust.dll，把 _plugins_off\btd-0.2-deps 里的 mhw-rng / mhw-tas / mhw-overlay 挪回 plugins。
-# 游戏关着时运行。BitesTheDust.ini / .log 留在原处。
+# 游戏关着时运行。BitesTheDust.ini / .log、预加载器 winmm.dll 留在原处。用法：tools\uninstall-standalone.ps1 -Game '游戏目录'
+param([string]$Game = 'D:\steam\steamapps\common\Monster Hunter World')
 $ErrorActionPreference = 'Stop'
-$game = 'D:\steam\steamapps\common\Monster Hunter World'
+$game = $Game
 if (Get-Process MonsterHunterWorld -ErrorAction SilentlyContinue | Where-Object { $_.Threads.Count -gt 0 }) {
     throw '游戏还开着，先退出游戏'
 }

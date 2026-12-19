@@ -58,7 +58,13 @@ Requires [w64devkit](https://github.com/skeeto/w64devkit) (MinGW-w64, static lin
 bash build.sh             # builds out/BitesTheDust.dll
 bash build.sh test        # builds and runs the offline tests
 sh preloader/build.sh     # builds preloader/out/winmm.dll
-python -I tools/make_zip.py  # packs out/MHWI-BitesTheDust-v*.zip (--with-assets adds the material in assets/)
+python -I tools/make_zip.py  # packs out/MHWI-BitesTheDust-v*.zip (includes the material in assets/)
+```
+
+A local build can also be installed directly (with the game closed, in PowerShell). The DLL, the preloader and the material are installed together; an existing `winmm.dll` in the game folder is backed up first.
+
+```powershell
+tools\install-standalone.ps1 -Game 'D:\SteamLibrary\steamapps\common\Monster Hunter World'
 ```
 
 Local paths go in `build.local.sh` (not committed); defaults are used when it is missing:
@@ -73,6 +79,7 @@ MHW_IMG=/path/to/mhw_1523.img  # decrypted 15.23 game image; image tests are ski
 
 | Path | Contents |
 | --- | --- |
+| `assets/` | Intro clip and rewind audio for Bites the Dust (made by the author) |
 | `src/` | The plugin: rewind flow, render hook, reverse playback, interface, sounds, intro material |
 | `engine/` | Rewind engine (ported from mhw-tas; changes listed in `engine/SOURCE.md`) |
 | `preloader/` | `winmm.dll` preloader |
@@ -88,4 +95,6 @@ MHW_IMG=/path/to/mhw_1523.img  # decrypted 15.23 game image; image tests are ski
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The `engine/` folder is also covered by `engine/LICENSE`.
+The code is MIT, see [LICENSE](LICENSE). The `engine/` folder is also covered by `engine/LICENSE`.
+
+The video and audio in `assets/` were made by the author. They are not covered by the MIT license and are provided for use with this plugin only.

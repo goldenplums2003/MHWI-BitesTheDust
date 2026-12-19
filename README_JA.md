@@ -58,7 +58,13 @@
 bash build.sh             # out/BitesTheDust.dll をビルド
 bash build.sh test        # ビルドしてオフラインテストを実行
 sh preloader/build.sh     # preloader/out/winmm.dll をビルド
-python -I tools/make_zip.py  # 配布用 out/MHWI-BitesTheDust-v*.zip を作成（--with-assets で assets/ の素材も同梱）
+python -I tools/make_zip.py  # 配布用 out/MHWI-BitesTheDust-v*.zip を作成（assets/ の素材を同梱）
+```
+
+ビルドしたものはそのままゲームに導入することもできます（ゲームを終了した状態で PowerShell から実行）。DLL、プリローダー、素材をまとめて導入し、ゲームフォルダに既存の `winmm.dll` があれば先にバックアップします。
+
+```powershell
+tools\install-standalone.ps1 -Game 'D:\SteamLibrary\steamapps\common\Monster Hunter World'
 ```
 
 ローカルのパスは `build.local.sh`（リポジトリには含めない）に書きます。なければ既定値を使います：
@@ -73,6 +79,7 @@ MHW_IMG=/path/to/mhw_1523.img  # 復号した 15.23 のゲームイメージ。�
 
 | パス | 内容 |
 | --- | --- |
+| `assets/` | バイツァ・ダストのオープニング映像と巻き戻し音声（作者制作） |
 | `src/` | プラグイン本体：巻き戻しの流れ、描画フック、逆再生、UI、効果音、オープニング素材 |
 | `engine/` | 巻き戻しエンジン（mhw-tas から移植。変更点は `engine/SOURCE.md`） |
 | `preloader/` | `winmm.dll` プリローダー |
@@ -88,4 +95,6 @@ MHW_IMG=/path/to/mhw_1523.img  # 復号した 15.23 のゲームイメージ。�
 
 ## ライセンス
 
-MIT（[LICENSE](LICENSE) を参照）。`engine/` フォルダには `engine/LICENSE` も適用されます。
+コードは MIT（[LICENSE](LICENSE) を参照）。`engine/` フォルダには `engine/LICENSE` も適用されます。
+
+`assets/` の映像と音声は作者本人が制作したもので、MIT ライセンスの対象外です。本プラグインと一緒に使う場合に限り利用できます。

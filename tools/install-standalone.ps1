@@ -1,8 +1,13 @@
 ﻿# 装败者食尘独立版：BitesTheDust.dll 放进 plugins，旧版用到的 mhw-rng / mhw-tas / mhw-overlay 挪到 _plugins_off\btd-0.2-deps。
-# 游戏关着时运行。winmm.dll（预加载器）和 !CRCBypass.dll 保留。撤回：tools\uninstall-standalone.ps1
-param([string]$Dll = (Join-Path $PSScriptRoot '..\out\BitesTheDust.dll'))
+# 游戏关着时运行。另外装预加载器 winmm.dll（preloader\out\，先 sh preloader/build.sh）。撤回：tools\uninstall-standalone.ps1
+# 用法：tools\install-standalone.ps1 -Game '游戏目录'
+param(
+    [string]$Game = 'D:\steam\steamapps\common\Monster Hunter World',
+    [string]$Dll = (Join-Path $PSScriptRoot '..\out\BitesTheDust.dll')
+)
 $ErrorActionPreference = 'Stop'
-$game = 'D:\steam\steamapps\common\Monster Hunter World'
+$game = $Game
+if (-not (Test-Path (Join-Path $game 'MonsterHunterWorld.exe'))) { throw "$game 里没有 MonsterHunterWorld.exe，用 -Game 指定游戏目录" }
 if (Get-Process MonsterHunterWorld -ErrorAction SilentlyContinue | Where-Object { $_.Threads.Count -gt 0 }) {
     throw '游戏还开着，先退出游戏'
 }
@@ -31,6 +36,22 @@ if (Test-Path $target) {
 }
 Copy-Item $Dll $target -Force
 "已装 BitesTheDust.dll（md5 $((Get-FileHash $target -Algorithm MD5).Hash.ToLower())）"
+# 预加载器 winmm.dll：内容一样就跳过；游戏根目录里有别的 winmm.dll（比如 SharpPluginLoader 的）先备份
+$pre = Join-Path $PSScriptRoot '..\preloader\out\winmm.dll'
+if (Test-Path $pre) {
+    $dst = Join-Path $game 'winmm.dll'
+    if (-not ((Test-Path $dst) -and (Get-FileHash $dst).Hash -eq (Get-FileHash $pre).Hash)) {
+        if (Test-Path $dst) {
+            $bak = "$dst.bak-$(Get-Date -Format 'MMddHHmm')"
+            Copy-Item $dst $bak
+            "原来的 winmm.dll 备份为 $(Split-Path $bak -Leaf)"
+        }
+        Copy-Item $pre $dst -Force
+        '已装预加载器 winmm.dll'
+    }
+} else {
+    '没有 preloader\out\winmm.dll，预加载器没装（先 sh preloader/build.sh）'
+}
 # 素材（败者食尘的开场视频和倒带声）：assets\BitesTheDust 下的文件装到 plugins\BitesTheDust，内容一样就跳过
 $assets = Join-Path $PSScriptRoot '..\assets\BitesTheDust'
 if (Test-Path $assets) {

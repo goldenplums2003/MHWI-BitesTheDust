@@ -1,9 +1,9 @@
 """打发布包 out/MHWI-BitesTheDust-v<版本>.zip，解压到游戏根目录即可。
 
 内容：winmm.dll（预加载器，游戏根目录）、nativePC/plugins/BitesTheDust.dll。
-加 --with-assets 时把 assets/BitesTheDust/ 下的素材放进 nativePC/plugins/BitesTheDust/。
+以及 assets/BitesTheDust/ 下的素材（放进 nativePC/plugins/BitesTheDust/），加 --no-assets 不带。
 
-先跑 `bash build.sh` 和 `sh preloader/build.sh`。用法：python -I tools/make_zip.py [--with-assets]
+先跑 `bash build.sh` 和 `sh preloader/build.sh`。用法：python -I tools/make_zip.py [--no-assets]
 """
 import pathlib
 import re
@@ -16,7 +16,7 @@ files = [
     (root / "preloader" / "out" / "winmm.dll", "winmm.dll"),
     (root / "out" / "BitesTheDust.dll", "nativePC/plugins/BitesTheDust.dll"),
 ]
-if "--with-assets" in sys.argv[1:]:
+if "--no-assets" not in sys.argv[1:]:
     assets = root / "assets" / "BitesTheDust"
     files += [(p, f"nativePC/plugins/BitesTheDust/{p.name}") for p in sorted(assets.glob("*")) if p.is_file()]
 missing = [str(p) for p, _ in files if not p.is_file()]

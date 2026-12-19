@@ -8,7 +8,5 @@ ref/
 deps/
 archive/
 phase0/
-# 素材：玩家自己放进 nativePC\plugins\BitesTheDust\
-assets/
 *.bak*
 __pycache__/

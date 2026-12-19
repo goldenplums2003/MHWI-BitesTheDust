@@ -58,7 +58,13 @@
 bash build.sh             # 编译 out/BitesTheDust.dll
 bash build.sh test        # 编译并跑离线测试
 sh preloader/build.sh     # 编译 preloader/out/winmm.dll
-python -I tools/make_zip.py  # 打发布包 out/MHWI-BitesTheDust-v*.zip（--with-assets 带上 assets/ 里的素材）
+python -I tools/make_zip.py  # 打发布包 out/MHWI-BitesTheDust-v*.zip（含 assets/ 里的素材）
+```
+
+自己构建后也可以直接装进游戏（游戏关着时，在 PowerShell 里运行）：DLL、预加载器和素材一起装，游戏根目录原有的 `winmm.dll` 会先备份。
+
+```powershell
+tools\install-standalone.ps1 -Game 'D:\SteamLibrary\steamapps\common\Monster Hunter World'
 ```
 
 本机路径写在 `build.local.sh` 里（不进仓库），没有就用默认值：
@@ -73,6 +79,7 @@ MHW_IMG=/path/to/mhw_1523.img  # 解密后的 15.23 游戏镜像；没有就跳�
 
 | 路径 | 内容 |
 | --- | --- |
+| `assets/` | 败者食尘的开场视频和倒带音频（作者制作） |
 | `src/` | 插件本体：倒带流程、画面钩子、倒放画面、界面、音效、开场素材 |
 | `engine/` | 回退引擎（移植自 mhw-tas，改动见 `engine/SOURCE.md`） |
 | `preloader/` | `winmm.dll` 预加载器 |
@@ -88,4 +95,6 @@ MHW_IMG=/path/to/mhw_1523.img  # 解密后的 15.23 游戏镜像；没有就跳�
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。`engine/` 目录另见 `engine/LICENSE`。
+代码为 MIT，见 [LICENSE](LICENSE)。`engine/` 目录另见 `engine/LICENSE`。
+
+`assets/` 里的视频和音频由作者本人制作，不在 MIT 许可范围内，仅供随本插件使用。
