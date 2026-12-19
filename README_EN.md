@@ -72,7 +72,7 @@ MHW_IMG=/path/to/mhw_1523.img  # decrypted 15.23 game image; image tests are ski
 
 | Path | Contents |
 | --- | --- |
-| `assets/` | Intro clip and rewind audio for Bites the Dust (made by the author) |
+| `assets/` | Intro clip and rewind audio for Bites the Dust |
 | `src/` | The plugin: rewind flow, render hook, reverse playback, interface, sounds, intro material |
 | `engine/` | Rewind engine (ported from mhw-tas; changes listed in `engine/SOURCE.md`) |
 | `preloader/` | `winmm.dll` preloader |
