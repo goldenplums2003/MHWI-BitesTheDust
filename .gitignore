@@ -1,0 +1,14 @@
+# 构建产物
+out/
+preloader/out/
+# 本机路径（w64devkit、ffmpeg、解密的游戏镜像），见 build.sh 开头
+build.local.sh
+# 本地参考、旧版、第三方发布包
+ref/
+deps/
+archive/
+phase0/
+# 素材：玩家自己放进 nativePC\plugins\BitesTheDust\
+assets/
+*.bak*
+__pycache__/
