@@ -10,8 +10,8 @@ A rewind plugin for Monster Hunter: World Iceborne (PC 15.23.00, DX11). Hold the
 - Four styles, cycled with Delete:
   - Default: faded colors and a vignette, with a rewind icon at the bottom right.
   - Plain: no effect.
-  - Bites the Dust: pink and violet duotone, a negative flash and a shockwave. If intro material is present, pressing the hotkey first freezes the frame and plays the intro clip, then the rewind starts.
-  - Mandom: manga screentone and ink lines; the second hand of a dial at the bottom right turns back with each rewound second.
+  - Bites the Dust
+  - Mandom
 - A watermark at the top of the screen always shows the plugin name, version and the number of rewinds in the current quest. If the watermark cannot be drawn, rewinding is disabled.
 - Disabled online: once another player is detected in the quest, rewinding stays off for that quest.
 - Interface in Chinese, English and Japanese.
@@ -35,13 +35,6 @@ A rewind plugin for Monster Hunter: World Iceborne (PC 15.23.00, DX11). Hold the
 - Switch style: Delete.
 - Settings: `nativePC\plugins\BitesTheDust.ini`, created on first run; changes apply within two seconds of saving.
 - Log: `nativePC\plugins\BitesTheDust.log`.
-
-### Custom material (optional)
-
-- The intro material for Bites the Dust is in `nativePC\plugins\BitesTheDust\`; replace it with files of the same name:
-  - `bites_the_dust.mp4`: a clip shot in front of a green screen. The green screen is keyed out at runtime and the clip is overlaid on the frozen frame. Its own audio can be muted with `clip_audio=0` in the ini.
-  - `bites_the_dust.mp3`: played during the rewind.
-- Replace sounds by placing WAV files with matching names in `nativePC\plugins\BitesTheDust\sounds\`: `btd_start`, `btd_loop`, `btd_end`, `mandom_start`, `mandom_tick`, `mandom_tock`, `mandom_end`.
 
 ## Notes
 
