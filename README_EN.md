@@ -24,6 +24,7 @@ A rewind plugin for Monster Hunter: World Iceborne (PC 15.23.00, DX11). Hold the
 3. Extract the Release archive into the game folder. It contains:
    - `winmm.dll` (game folder)
    - `nativePC\plugins\BitesTheDust.dll`
+   - `nativePC\plugins\BitesTheDust\`: the intro clip and rewind audio for Bites the Dust
 
 `winmm.dll` is this plugin's preloader. It loads Stracker's Loader early at startup so the rewind engine can hook the game's memory allocators before they are initialized. It cannot be combined with other mods that also use `winmm.dll`, such as SharpPluginLoader.
 
@@ -37,7 +38,7 @@ A rewind plugin for Monster Hunter: World Iceborne (PC 15.23.00, DX11). Hold the
 
 ### Custom material (optional)
 
-- Intro material for Bites the Dust goes in `nativePC\plugins\BitesTheDust\`:
+- The intro material for Bites the Dust is in `nativePC\plugins\BitesTheDust\`; replace it with files of the same name:
   - `bites_the_dust.mp4`: a clip shot in front of a green screen. The green screen is keyed out at runtime and the clip is overlaid on the frozen frame. Its own audio can be muted with `clip_audio=0` in the ini.
   - `bites_the_dust.mp3`: played during the rewind.
 - Replace sounds by placing WAV files with matching names in `nativePC\plugins\BitesTheDust\sounds\`: `btd_start`, `btd_loop`, `btd_end`, `mandom_start`, `mandom_tick`, `mandom_tock`, `mandom_end`.

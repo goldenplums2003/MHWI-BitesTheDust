@@ -24,6 +24,7 @@
 3. Release のアーカイブをゲームフォルダに展開します。中身は次のとおりです：
    - `winmm.dll`（ゲームフォルダ）
    - `nativePC\plugins\BitesTheDust.dll`
+   - `nativePC\plugins\BitesTheDust\`：バイツァ・ダストのオープニング映像と巻き戻し音声
 
 `winmm.dll` はこのプラグインのプリローダーです。起動時に Stracker's Loader を早めに読み込み、ゲームがメモリアロケータを初期化する前に巻き戻しエンジンがフックを仕掛けられるようにします。同じく `winmm.dll` を使う MOD（SharpPluginLoader など）とは併用できません。
 
@@ -37,7 +38,7 @@
 
 ### 素材の差し替え（任意）
 
-- バイツァ・ダストのオープニング素材は `nativePC\plugins\BitesTheDust\` に置きます：
+- バイツァ・ダストのオープニング素材は `nativePC\plugins\BitesTheDust\` にあります。同名のファイルで差し替えられます：
   - `bites_the_dust.mp4`：グリーンバックで撮影した映像。実行時にグリーンバックを抜き、止まった画面に重ねます。映像の音声は ini の `clip_audio=0` で消せます。
   - `bites_the_dust.mp3`：巻き戻し中に再生されます。
 - 効果音の差し替え：`nativePC\plugins\BitesTheDust\sounds\` に同名の WAV を置きます。対象は `btd_start`、`btd_loop`、`btd_end`、`mandom_start`、`mandom_tick`、`mandom_tock`、`mandom_end`。

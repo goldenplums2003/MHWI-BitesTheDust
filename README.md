@@ -24,6 +24,7 @@
 3. 把 Release 里的压缩包解压到游戏根目录。解压后的文件：
    - `winmm.dll`：放在游戏根目录。
    - `nativePC\plugins\BitesTheDust.dll`。
+   - `nativePC\plugins\BitesTheDust\`：败者食尘的开场视频和倒带音频。
 
 `winmm.dll` 是本插件的预加载器。它在游戏启动时提前加载 Stracker's Loader，让回退引擎赶在游戏初始化内存分配器之前挂好钩子。同样使用 `winmm.dll` 的模组（比如 SharpPluginLoader）不能和本插件同时装。
 
@@ -37,7 +38,7 @@
 
 ### 自定义素材（可选）
 
-- 败者食尘的开场素材放在 `nativePC\plugins\BitesTheDust\`：
+- 败者食尘的开场素材在 `nativePC\plugins\BitesTheDust\`，换成同名文件即可替换：
   - `bites_the_dust.mp4`：绿幕前拍的视频。按下回退时自动抠掉绿幕，叠放在定格的画面上；视频自带的声音可以在 ini 里用 `clip_audio=0` 关掉。
   - `bites_the_dust.mp3`：倒带过程中播放。
 - 替换音效：在 `nativePC\plugins\BitesTheDust\sounds\` 放同名的 WAV。可替换的有 `btd_start`、`btd_loop`、`btd_end`、`mandom_start`、`mandom_tick`、`mandom_tock`、`mandom_end`。
