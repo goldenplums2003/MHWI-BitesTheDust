@@ -10,9 +10,9 @@
 - 四种样式，按 Delete 循环切换：
   - 默认：褪色加暗角，右下角显示倒带图标。
   - 原画面：不加效果。
-  - 败者食尘：粉紫双色、负片闪、冲击波。放了开场素材时，按下后先定格画面播放开场视频，再开始倒带。
-  - 男人领域：漫画网点和墨线，右下角表盘的秒针随倒回的秒数逆转。
-- 画面顶部常驻水印，显示插件名、版本和本任务的回退次数。水印画不出来时不能倒带。
+  - 败者食尘
+  - 男人领域
+- 画面顶部常驻水印，显示插件名、版本和本任务的回退次数。水印无法抹除。
 - 联机时停用：任务中出现其他玩家，这一局就不能再倒带。
 - 界面支持中文、英文、日文。
 - 不依赖 mhw-tas、mhw-rng、mhw-overlay。回退引擎移植自 mhw-tas（MIT）。
@@ -36,19 +36,12 @@
 - 设置文件：`nativePC\plugins\BitesTheDust.ini`，第一次运行时生成，保存后两秒内生效。
 - 日志：`nativePC\plugins\BitesTheDust.log`。
 
-### 自定义素材（可选）
-
-- 败者食尘的开场素材在 `nativePC\plugins\BitesTheDust\`，换成同名文件即可替换：
-  - `bites_the_dust.mp4`：绿幕前拍的视频。按下回退时自动抠掉绿幕，叠放在定格的画面上；视频自带的声音可以在 ini 里用 `clip_audio=0` 关掉。
-  - `bites_the_dust.mp3`：倒带过程中播放。
-- 替换音效：在 `nativePC\plugins\BitesTheDust\sounds\` 放同名的 WAV。可替换的有 `btd_start`、`btd_loop`、`btd_end`、`mandom_start`、`mandom_tick`、`mandom_tock`、`mandom_end`。
-
 ## 注意
 
 - 只回退游戏本身的状态，其他插件（比如 Better-IN-Q）自己的状态不会回退。
 - 第一个回退点约占 420 MB 内存。ini 里的 `memory_mb` 默认 768，最少 512。
 - 每记一个回退点，画面会顿约 35 毫秒（默认每 60 帧一个）。
-- DX12 模式下不能用。
+- DX12 模式下无法使用。
 
 ## 构建
 
@@ -79,7 +72,7 @@ MHW_IMG=/path/to/mhw_1523.img  # 解密后的 15.23 游戏镜像；没有就跳�
 
 | 路径 | 内容 |
 | --- | --- |
-| `assets/` | 败者食尘的开场视频和倒带音频（作者制作） |
+| `assets/` | 败者食尘的开场视频和倒带音频 |
 | `src/` | 插件本体：倒带流程、画面钩子、倒放画面、界面、音效、开场素材 |
 | `engine/` | 回退引擎（移植自 mhw-tas，改动见 `engine/SOURCE.md`） |
 | `preloader/` | `winmm.dll` 预加载器 |
