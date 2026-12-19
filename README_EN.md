@@ -95,6 +95,4 @@ MHW_IMG=/path/to/mhw_1523.img  # decrypted 15.23 game image; image tests are ski
 
 ## License
 
-The code is MIT, see [LICENSE](LICENSE). The `engine/` folder is also covered by `engine/LICENSE`.
-
-The video and audio in `assets/` were made by the author. They are not covered by the MIT license and are provided for use with this plugin only.
+MIT, see [LICENSE](LICENSE). This includes the material in `assets/`. The `engine/` folder is also covered by `engine/LICENSE`.

@@ -95,6 +95,4 @@ MHW_IMG=/path/to/mhw_1523.img  # 復号した 15.23 のゲームイメージ。�
 
 ## ライセンス
 
-コードは MIT（[LICENSE](LICENSE) を参照）。`engine/` フォルダには `engine/LICENSE` も適用されます。
-
-`assets/` の映像と音声は作者本人が制作したもので、MIT ライセンスの対象外です。本プラグインと一緒に使う場合に限り利用できます。
+MIT（[LICENSE](LICENSE) を参照）。`assets/` の素材も同様です。`engine/` フォルダには `engine/LICENSE` も適用されます。

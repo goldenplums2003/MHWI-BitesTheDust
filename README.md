@@ -95,6 +95,4 @@ MHW_IMG=/path/to/mhw_1523.img  # 解密后的 15.23 游戏镜像；没有就跳�
 
 ## 许可
 
-代码为 MIT，见 [LICENSE](LICENSE)。`engine/` 目录另见 `engine/LICENSE`。
-
-`assets/` 里的视频和音频由作者本人制作，不在 MIT 许可范围内，仅供随本插件使用。
+MIT，见 [LICENSE](LICENSE)，`assets/` 里的素材也一样。`engine/` 目录另见 `engine/LICENSE`。
